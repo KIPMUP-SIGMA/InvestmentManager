@@ -59,7 +59,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;
 .landing::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,5,14,.82) 0%,rgba(2,5,14,.45) 45%,rgba(2,5,14,.1) 100%),linear-gradient(0deg,rgba(2,5,14,.7) 0%,transparent 40%)}
 .brand-hero{display:flex;flex-direction:column;gap:0}
 .bh-top{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px)}
-.bh-top img{width:clamp(64px,9vw,112px);height:auto;flex:none}
+.bh-top img{width:clamp(64px,9vw,100px);height:auto;flex:none}
 .kipm{font-size:clamp(2.4rem,8vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff}
 .kipm i{font-style:normal;color:var(--gold)}
 .sigma{font-size:clamp(2.6rem,8.6vw,5.8rem);font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:6px 0 18px;color:#fff}
@@ -79,7 +79,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;
 .login .remember input{width:17px;height:17px;accent-color:var(--gold);cursor:pointer}
 .install{width:100%;margin-top:12px;font-size:.88rem;padding:10px 14px}
 .avawrap{position:relative}
-.avabtn{width:36px;height:36px;border-radius:50%;padding:0;overflow:hidden;border:2px solid var(--gold);background:var(--s3);color:var(--gold-l);font-weight:700;font-size:.8rem;box-shadow:none;display:grid;place-items:center}
+.chip .avabtn,.avabtn{width:36px;height:36px;border-radius:50%;padding:0;overflow:hidden;border:2px solid var(--gold);background:var(--s3);color:var(--gold-l);font-weight:700;font-size:.8rem;box-shadow:none;display:grid;place-items:center}
 .avabtn img{width:100%;height:100%;object-fit:cover;display:block}
 .avamenu{position:absolute;right:0;top:44px;min-width:170px;background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:6px;z-index:40;box-shadow:0 18px 40px -12px rgba(0,0,0,.8)}
 .avamenu button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);box-shadow:none;padding:9px 12px;border-radius:8px;font-weight:600;font-size:.88rem}
@@ -107,6 +107,10 @@ button.danger:hover{background:rgba(255,123,114,.12);filter:none}
 .rbody iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .wm{position:absolute;inset:0;pointer-events:none;background-repeat:repeat}
 footer .dy{font-size:.82rem}
+.brand-hero,.login{zoom:var(--k,1)}
+.warn{color:#FFB4AE!important}
+.ractions{flex-wrap:wrap;justify-content:flex-end}
+.ann .ractions{justify-content:flex-start;margin-top:10px}
 .fine{color:#7F8CA9;font-size:.76rem;text-align:center;margin:16px 0 0;line-height:1.65}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(2,4,10,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;overflow:auto}
 .modal .card{width:min(480px,100%);margin:0}
@@ -294,6 +298,38 @@ input.rsearch{flex:1;height:44px;padding:0 14px;font:inherit;font-size:.95rem;le
 .kchip{background:transparent;color:var(--muted);border:1px solid var(--line2);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600;box-shadow:none}
 .kchip:hover{color:#fff;background:rgba(255,255,255,.06);filter:none}
 .kchip[aria-selected=true]{background:rgba(227,183,63,.14);color:#fff;border-color:var(--gold)}
+
+/* Penyempurnaan tampilan */
+::selection{background:rgba(227,183,63,.3);color:#fff}
+html{scrollbar-color:#2a3a63 #060b1a}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#243459;border-radius:8px;border:2px solid #060b1a}
+::-webkit-scrollbar-track{background:#060b1a}
+.card>h2{display:flex;align-items:center;gap:10px;font-size:1.12rem}
+.card>h2::before{content:"";width:4px;height:1.05em;border-radius:3px;background:var(--goldgrad);flex:none}
+.welcome h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800}
+.stat{transition:border-color .15s,transform .15s}
+.stat:hover{border-color:var(--line2);transform:translateY(-1px)}
+.stat b{font-size:1.65rem;letter-spacing:-.02em}
+.report,.ann,.kal,.kelas,.peserta{transition:border-color .15s,background .15s}
+.report:hover,.ann:hover,.kal:hover,.kelas:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
+#viewBeranda,#viewRiset,#viewCalc,#viewEdu{animation:masuk .25s ease}
+@keyframes masuk{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 20px;align-items:start}
+.bcol{min-width:0}
+@media (min-width:1000px){.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tab{display:inline-flex;align-items:center;gap:8px}
+.tab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tvframe{width:100%;height:440px;border:0;border-radius:12px;display:block;background:#131722}
+.skel{position:relative;overflow:hidden}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transform:translateX(-100%);animation:kilau 1.4s infinite}
+@keyframes kilau{to{transform:translateX(100%)}}
+.tg-ok{color:var(--ok);border-color:rgba(91,217,154,.5)}
+.jn-makro{color:#7FD6FF;border-color:rgba(127,214,255,.5)}
+.disclaimer{border:1px solid rgba(255,123,114,.22);border-left:3px solid #FF7B72;background:rgba(255,123,114,.05)}
+.rcover{display:none}
+@media (min-width:700px){.rcover{display:block;position:absolute;top:0;right:0;width:104px;height:104px;background:#202124;z-index:3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:900px){
   .cols{grid-template-columns:1fr}
   .out{position:static}
@@ -316,7 +352,8 @@ input.rsearch{flex:1;height:44px;padding:0 14px;font:inherit;font-size:.95rem;le
   .alo{grid-template-columns:110px 1fr 40px}
   .pips .pip{width:19px;height:19px}
   .report{flex-wrap:wrap}
-  .report .btn{width:100%;text-align:center}
+  .report .ractions{flex:1 1 100%}
+  .report .ractions .btn{flex:1;text-align:center}
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kv{flex-direction:column;gap:2px}
   .kv b{text-align:left}
@@ -332,10 +369,10 @@ input.rsearch{flex:1;height:44px;padding:0 14px;font:inherit;font-size:.95rem;le
       <span class="bn">KIPM-UP <b>SIGMA</b></span>
     </a>
     <nav class="nav hidden" id="nav" role="tablist" aria-label="Menu utama">
-      <button type="button" class="tab" data-v="b" role="tab" aria-selected="true">Beranda</button>
-      <button type="button" class="tab" data-v="r" role="tab" aria-selected="false">Riset</button>
-      <button type="button" class="tab" data-v="c" role="tab" aria-selected="false">Kalkulator</button>
-      <button type="button" class="tab" data-v="e" role="tab" aria-selected="false">Education</button>
+      <button type="button" class="tab" data-v="b" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/></svg><span>Beranda</span></button>
+      <button type="button" class="tab" data-v="r" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Riset</span></button>
+      <button type="button" class="tab" data-v="c" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg><span>Kalkulator</span></button>
+      <button type="button" class="tab" data-v="e" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Education</span></button>
     </nav>
     <div class="chip hidden" id="chip">
       <button type="button" id="bInstall2" class="ghost hidden">Pasang aplikasi</button>
@@ -382,7 +419,7 @@ input.rsearch{flex:1;height:44px;padding:0 14px;font:inherit;font-size:.95rem;le
 <div class="reader hidden" id="reader" role="dialog" aria-modal="true" aria-label="Baca riset">
   <div class="rhead"><b id="rJudul"></b><button type="button" id="bRClose" class="ghost sm">Tutup</button></div>
   <div class="rnote"><b class="dy">Hanya dibaca.</b> Dilarang mengunduh, menyalin, atau menyebarkan. DYOR: bukan rekomendasi atau keputusan finansial.</div>
-  <div class="rbody"><iframe id="rFrame" title="Dokumen riset" allow="fullscreen" referrerpolicy="no-referrer"></iframe><div id="rWm" class="wm" aria-hidden="true"></div></div>
+  <div class="rbody"><iframe id="rFrame" title="Dokumen riset" allow="fullscreen" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe><div id="rWm" class="wm" aria-hidden="true"></div><div class="rcover" aria-hidden="true"></div></div>
 </div>
 
 <!-- ADMIN: MASUK DENGAN KATA SANDI -->
@@ -406,9 +443,11 @@ input.rsearch{flex:1;height:44px;padding:0 14px;font:inherit;font-size:.95rem;le
     </div>
     <div class="card">
       <h2>Riset</h2>
-      <p class="hint">PDF yang ditambahkan ke folder Google Drive muncul otomatis bagi anggota dalam 5 menit. Tombol di bawah memaksanya tampil sekarang.</p>
+      <p class="hint">Semua dokumen di bawah (riset dan prospektus) sudah tampil di menu Riset yang dipakai anggota. PDF baru di Google Drive masuk otomatis, tombol di bawah memastikannya langsung tampil sekarang.</p>
       <div class="row" style="margin-top:0"><button type="button" id="bAdminUpdate">Perbarui riset dari Drive</button></div>
       <div class="msg" id="aInfo" role="status"></div>
+      <div class="note" id="aStatus"></div>
+      <div class="row" style="margin-top:8px"><button type="button" id="bAdminPemicu" class="ghost hidden">Aktifkan pembaruan otomatis (tiap jam)</button></div>
       <div id="aRiset"></div>
     </div>
     <div class="card">
@@ -433,19 +472,30 @@ input.rsearch{flex:1;height:44px;padding:0 14px;font:inherit;font-size:.95rem;le
         <div class="stat"><b id="statAcara">-</b><span>Acara mendatang</span></div>
         <div class="stat"><b id="statBaru">-</b><span>Pengumuman baru</span></div>
       </div>
+      <div class="bgrid">
+        <div class="bcol">
       <div class="card">
         <h2>Pengumuman</h2>
         <div id="annList"></div>
       </div>
+          <div class="card">
+            <h2>Harga pasar</h2>
+            <p class="hint">US10Y, ID10Y, ID1Y, DXY, USD/IDR, minyak (UKOIL dan CL1!), emas, dan Bitcoin dari TradingView. Sebagian data tertunda sesuai kebijakan penyedia data.</p>
+            <div id="pasarBox"></div>
+          </div>
+        </div>
+        <div class="bcol">
       <div class="card">
         <h2>Kalender pasar</h2>
-        <p class="hint">Jadwal IPO, right issue, dividen, RUPS, stock split, dan agenda lain.</p>
+        <p class="hint">IPO, right issue, dividen, RUPS, stock split, serta jadwal makro: BI Rate, The Fed (FOMC), CPI, PPI, NFP, dan BOJ.</p>
         <p class="note" id="kalNote" style="margin:-8px 0 14px"></p>
         <div class="rtools wrap">
-          <select id="kalJenis" class="sel"><option value="semua">Semua jenis</option><option>IPO</option><option>Right Issue</option><option>Dividen</option><option>RUPS</option><option>Stock Split</option><option>Lainnya</option></select>
+          <select id="kalJenis" class="sel"><option value="semua">Semua jenis</option><option>IPO</option><option>Right Issue</option><option>Dividen</option><option>RUPS</option><option>Stock Split</option><option>Makro</option><option>Lainnya</option></select>
           <select id="kalWaktu" class="sel"><option value="mendatang">Mendatang</option><option value="lewat">Sudah lewat</option><option value="semua">Semua</option></select>
         </div>
         <div id="kalList"></div>
+      </div>
+        </div>
       </div>
     </div>
 
@@ -608,12 +658,13 @@ const MEMBERS_ENC = {"221200f283617186":"HWMm13SBE6/p2sFW4gWrrE8bV8hyGR3yO6mwB0D
 // Dipakai untuk riset dari Drive, pengumuman, kalender, Education, pemeringkat, dan log admin.
 // Daftar riset lalu dibaca langsung dari folder Drive, hanya file PDF, dan otomatis ikut berubah
 // saat Anda menambah PDF baru. Selama masih kosong, portal memakai daftar RISET_STATIS di bawah.
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbzpOE5oWYusx5zzKZa2R16wsiVALhhStCaiz8GdErHHm3XyPk7udQ9rKpuVcXfGeRwa/exec";
 
 // Kalender corporate action (IPO, right issue, dividen, RUPS, stock split). Dipakai selama API_URL kosong.
 // Setelah penghubung Google Sheet dipasang, kalender dibaca dari sheet "Kalender" dan daftar ini tidak dipakai.
 // Data per tanggal di bawah, dari keterbukaan informasi BEI/KSEI dan pemberitaan. Jadwal bisa berubah, selalu cek sumber resmi.
 const KALENDER_DIPERBARUI = "2026-11-06";
+const KALENDER_MAKRO_DIPERBARUI = "2026-11-14";
 const KALENDER_STATIS = [
   { tanggal:"2026-04-10", jenis:"IPO", kode:"WBSA", judul:"Pencatatan saham perdana WBSA", keterangan:"PT BSA Logistics Indonesia Tbk", tautan:"" },
   { tanggal:"2026-07-07", jenis:"IPO", kode:"JECX", judul:"Pencatatan saham perdana JECX", keterangan:"PT Nitrasanata Dharma Tbk · harga IPO Rp1.250", tautan:"" },
@@ -647,6 +698,8 @@ const KALENDER_STATIS = [
   { tanggal:"2026-11-13", jenis:"Dividen", kode:"CSRA", judul:"Pembayaran dividen CSRA", keterangan:"PT Cisadane Sawit Raya Tbk · Rp15 (cum 22 Okt) per saham", tautan:"" },
   { tanggal:"2026-11-13", jenis:"Dividen", kode:"DMAS", judul:"Pembayaran dividen DMAS", keterangan:"PT Puradelta Lestari Tbk · Rp29 (cum 28 Okt) per saham", tautan:"" },
   { tanggal:"2026-11-18", jenis:"Dividen", kode:"SCMA", judul:"Pembayaran dividen SCMA", keterangan:"PT Surya Citra Media Tbk · Rp8,4 (cum 27 Okt) per saham", tautan:"" },
+  { tanggal:"2026-11-18", jenis:"Makro", kode:"BI", judul:"Keputusan BI Rate (RDG 17-18 November)", keterangan:"Bank Indonesia · hasil RDG diumumkan pada hari kedua rapat", tautan:"https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2730825.aspx" },
+  { tanggal:"2026-11-18", jenis:"Makro", kode:"FOMC", judul:"Risalah rapat FOMC (pertemuan 27-28 Oktober)", keterangan:"The Fed · dirilis 14.00 ET (sekitar 02.00 WIB, 19 November)", tautan:"https://fedgazette.com/fomc-meetings/" },
   { tanggal:"2026-11-19", jenis:"Dividen", kode:"AXIO", judul:"Pembayaran dividen AXIO", keterangan:"PT Tera Data Indonusa Tbk · Rp8 (cum 28 Okt) per saham", tautan:"" },
   { tanggal:"2026-11-23", jenis:"RUPS", kode:"BYAN", judul:"RUPSLB BYAN", keterangan:"PT Bayan Resources Tbk · 14.00 WIB · agenda diumumkan saat pemanggilan", tautan:"https://www.cnbcindonesia.com/market/20261015154255-17-776525/bayan-gelar-rupslb-usai-dicaplok-haji-isam-mau-rombak-pengurus" },
   { tanggal:"2026-11-23", jenis:"RUPS", kode:"PRDA", judul:"RUPSLB PRDA (stock split 1:5)", keterangan:"PT Prodia Widyahusada Tbk · persetujuan pemecahan saham 1:5", tautan:"https://investortrust.id/market/119401/prodia-prda-bakal-stock-split-1-5-simak-jadwal-lengkapnya" },
@@ -654,9 +707,24 @@ const KALENDER_STATIS = [
   { tanggal:"2026-11-23", jenis:"Right Issue", kode:"BMAS", judul:"Cum date right issue BMAS", keterangan:"PT Bank Kasikorn Indonesia Tbk · rasio 655 : 104 · harga tebus Rp350 · ex 24 Nov · recording 25 Nov · jadwal sementara", tautan:"https://infobanknews.com/kbank-indonesia-mau-rights-issue-rp101-triliun-simak-jadwalnya" },
   { tanggal:"2026-11-26", jenis:"RUPS", kode:"SDRA", judul:"RUPSLB SDRA", keterangan:"PT Bank Woori Saudara Indonesia 1906 Tbk · 10.00 WIB · recording 3 Nov", tautan:"https://keuangan.kontan.co.id/news/bank-woori-saudara-sdra-gelar-rupslb-26-november-2026-apa-agendanya" },
   { tanggal:"2026-11-27", jenis:"Right Issue", kode:"BMAS", judul:"Perdagangan dan pelaksanaan HMETD BMAS (27 November-3 Desember)", keterangan:"Penyerahan saham 1-7 Des · batas bayar saham tambahan 7 Des · jadwal sementara, cek keterbukaan informasi", tautan:"https://infobanknews.com/kbank-indonesia-mau-rights-issue-rp101-triliun-simak-jadwalnya" },
+  { tanggal:"2026-12-04", jenis:"Makro", kode:"NFP", judul:"Data tenaga kerja AS / Nonfarm Payrolls (November)", keterangan:"BLS · 08.30 ET (20.30 WIB)", tautan:"https://www.bls.gov/schedule/2026/12_sched_list.htm" },
+  { tanggal:"2026-12-09", jenis:"Makro", kode:"FOMC", judul:"Keputusan suku bunga The Fed (FOMC 8-9 Desember)", keterangan:"Pernyataan 14.00 ET (sekitar 02.00 WIB, 10 Desember) · disertai proyeksi ekonomi dan dot plot", tautan:"https://fedgazette.com/fomc-meetings/" },
+  { tanggal:"2026-12-10", jenis:"Makro", kode:"CPI", judul:"Inflasi konsumen AS / CPI (November)", keterangan:"BLS · 08.30 ET (20.30 WIB)", tautan:"https://www.bls.gov/cpi/" },
   { tanggal:"2026-12-11", jenis:"RUPS", kode:"PKPK", judul:"RUPSLB PKPK (stock split 1:10)", keterangan:"PT Paragon Karya Perkasa Tbk · persetujuan pemecahan saham 1:10 · persetujuan prinsip BEI 23 Okt", tautan:"https://pintarsaham.id/pt-paragon-karya-perkasa-tbk-pkpk-umumkan-rencana-stock-split-rasio-110/" },
+  { tanggal:"2026-12-15", jenis:"Makro", kode:"PPI", judul:"Inflasi produsen AS / PPI (November)", keterangan:"BLS · 08.30 ET (20.30 WIB)", tautan:"https://www.bls.gov/ppi/" },
+  { tanggal:"2026-12-16", jenis:"Makro", kode:"BI", judul:"Keputusan BI Rate (RDG 15-16 Desember)", keterangan:"Bank Indonesia · hasil RDG diumumkan pada hari kedua rapat · jadwal RDG 2027 belum dirilis BI", tautan:"https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2730825.aspx" },
+  { tanggal:"2026-12-18", jenis:"Makro", kode:"BOJ", judul:"Keputusan suku bunga BOJ (rapat 17-18 Desember)", keterangan:"Bank of Japan · diumumkan sekitar tengah hari waktu Tokyo (kira-kira 10.00 WIB), jam resmi tidak diumumkan", tautan:"https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm" },
   { tanggal:"2026-12-18", jenis:"Stock Split", kode:"PRDA", judul:"Stock split PRDA 1:5 mulai berlaku (rencana)", keterangan:"Nominal Rp100 menjadi Rp20 · saham beredar 937,5 juta menjadi 4,6875 miliar · akhir nominal lama 17 Des · berlaku jika RUPSLB 23 Nov menyetujui", tautan:"https://investortrust.id/market/119401/prodia-prda-bakal-stock-split-1-5-simak-jadwal-lengkapnya" },
-  { tanggal:"2026-12-29", jenis:"Stock Split", kode:"PKPK", judul:"Stock split PKPK 1:10 mulai berlaku (rencana)", keterangan:"Nominal Rp200 menjadi Rp20 · saham beredar 1,2 miliar menjadi 12 miliar · akhir nominal lama 28 Des · recording 30 Des · distribusi 4 Jan 2027 · berlaku jika RUPSLB 11 Des menyetujui", tautan:"https://pintarsaham.id/pt-paragon-karya-perkasa-tbk-pkpk-umumkan-rencana-stock-split-rasio-110/" }
+  { tanggal:"2026-12-29", jenis:"Stock Split", kode:"PKPK", judul:"Stock split PKPK 1:10 mulai berlaku (rencana)", keterangan:"Nominal Rp200 menjadi Rp20 · saham beredar 1,2 miliar menjadi 12 miliar · akhir nominal lama 28 Des · recording 30 Des · distribusi 4 Jan 2027 · berlaku jika RUPSLB 11 Des menyetujui", tautan:"https://pintarsaham.id/pt-paragon-karya-perkasa-tbk-pkpk-umumkan-rencana-stock-split-rasio-110/" },
+  { tanggal:"2027-01-08", jenis:"Makro", kode:"NFP", judul:"Data tenaga kerja AS / Nonfarm Payrolls (Desember)", keterangan:"BLS · 08.30 ET (20.30 WIB) · jadwal awal, bisa berubah", tautan:"https://www.bls.gov/schedule/2026/12_sched_list.htm" },
+  { tanggal:"2027-01-13", jenis:"Makro", kode:"CPI", judul:"Inflasi konsumen AS / CPI (Desember)", keterangan:"BLS · 08.30 ET (20.30 WIB) · jadwal awal, bisa berubah", tautan:"https://www.bls.gov/cpi/" },
+  { tanggal:"2027-01-14", jenis:"Makro", kode:"PPI", judul:"Inflasi produsen AS / PPI (Desember)", keterangan:"BLS · 08.30 ET (20.30 WIB) · jadwal awal, bisa berubah", tautan:"https://www.bls.gov/ppi/" },
+  { tanggal:"2027-01-22", jenis:"Makro", kode:"BOJ", judul:"Keputusan suku bunga BOJ (rapat 21-22 Januari)", keterangan:"Bank of Japan · diumumkan sekitar tengah hari waktu Tokyo (kira-kira 10.00 WIB) · disertai Outlook Report", tautan:"https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref260731a.pdf" },
+  { tanggal:"2027-02-05", jenis:"Makro", kode:"NFP", judul:"Data tenaga kerja AS / Nonfarm Payrolls (Januari)", keterangan:"BLS · 08.30 ET (20.30 WIB) · jadwal awal, bisa berubah", tautan:"https://www.bls.gov/schedule/2026/12_sched_list.htm" },
+  { tanggal:"2027-02-11", jenis:"Makro", kode:"CPI", judul:"Inflasi konsumen AS / CPI (Januari)", keterangan:"BLS · 08.30 ET (20.30 WIB) · jadwal awal, bisa berubah", tautan:"https://www.bls.gov/cpi/" },
+  { tanggal:"2027-02-12", jenis:"Makro", kode:"PPI", judul:"Inflasi produsen AS / PPI (Januari)", keterangan:"BLS · 08.30 ET (20.30 WIB) · jadwal awal, bisa berubah", tautan:"https://www.bls.gov/ppi/" },
+  { tanggal:"2027-03-17", jenis:"Makro", kode:"FOMC", judul:"Keputusan suku bunga The Fed (FOMC 16-17 Maret)", keterangan:"Pernyataan 14.00 ET (sekitar 01.00 WIB, 18 Maret) · disertai proyeksi ekonomi dan dot plot", tautan:"https://fedgazette.com/fomc-meetings/" },
+  { tanggal:"2027-03-18", jenis:"Makro", kode:"BOJ", judul:"Keputusan suku bunga BOJ (rapat 17-18 Maret)", keterangan:"Bank of Japan · diumumkan sekitar tengah hari waktu Tokyo (kira-kira 10.00 WIB) · jadwal 2027 dari BOJ", tautan:"https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref260731a.pdf" }
 ];
 
 // Urutan bulan di halaman riset: "terbaru" (bulan terbaru di atas) atau "terlama".
@@ -665,15 +733,15 @@ const URUTAN_BULAN = "terbaru";
 // Daftar cadangan (hanya PDF). tanggal = tanggal pencatatan di BEI, dipakai untuk pengelompokan bulan.
 // Dokumen dibuka di pembaca portal (tidak bisa diunduh). Agar tampil, folder Drive harus dibagikan dengan "Siapa saja yang memiliki link" (Pelihat).
 const RISET_STATIS = [
-  { judul: "Saham IPO WBSA", kode: "WBSA", kategori: "IPO", perusahaan: "PT BSA Logistics Indonesia Tbk", tanggal: "2026-04-10", ukuran: 8138246,
+  { judul: "Saham IPO WBSA", kode: "WBSA", kategori: "IPO", status: "final", jenis: "prospektus", tanggalJenis: "listing", perusahaan: "PT BSA Logistics Indonesia Tbk", tanggal: "2026-04-10", ukuran: 8138246,
     id: "1EoOnW6KJZ7yL8a9gFOI7K0Csawmw9fwI", url: "https://drive.google.com/file/d/1EoOnW6KJZ7yL8a9gFOI7K0Csawmw9fwI/preview" },
-  { judul: "Saham IPO JECX", kode: "JECX", kategori: "IPO", perusahaan: "PT Nitrasanata Dharma Tbk", tanggal: "2026-07-07", ukuran: 8375205,
+  { judul: "Saham IPO JECX", kode: "JECX", kategori: "IPO", status: "final", jenis: "prospektus", tanggalJenis: "listing", perusahaan: "PT Nitrasanata Dharma Tbk", tanggal: "2026-07-07", ukuran: 8375205,
     id: "1tsrAMIoOk_GJGt5Aeq41ipOKr3MkSb0C", url: "https://drive.google.com/file/d/1tsrAMIoOk_GJGt5Aeq41ipOKr3MkSb0C/preview" },
-  { judul: "Saham IPO EMMI", kode: "EMMI", kategori: "IPO", perusahaan: "PT Esa Medika Mandiri Tbk", tanggal: "2026-07-08", ukuran: 6052546,
+  { judul: "Saham IPO EMMI", kode: "EMMI", kategori: "IPO", status: "final", jenis: "prospektus", tanggalJenis: "listing", perusahaan: "PT Esa Medika Mandiri Tbk", tanggal: "2026-07-08", ukuran: 6052546,
     id: "1tWRTAr-YoEpNotiIKgHUnmaijiEHhxrU", url: "https://drive.google.com/file/d/1tWRTAr-YoEpNotiIKgHUnmaijiEHhxrU/preview" },
-  { judul: "Saham IPO PRDL", kode: "PRDL", kategori: "IPO", perusahaan: "PT Prodia Diagnostic Line Tbk", tanggal: "2026-07-09", ukuran: 8666624,
+  { judul: "Saham IPO PRDL", kode: "PRDL", kategori: "IPO", status: "final", jenis: "prospektus", tanggalJenis: "listing", perusahaan: "PT Prodia Diagnostic Line Tbk", tanggal: "2026-07-09", ukuran: 8666624,
     id: "1gt7IC5QxXpwj4-kvixZ6OncRT1X5HHLl", url: "https://drive.google.com/file/d/1gt7IC5QxXpwj4-kvixZ6OncRT1X5HHLl/preview" },
-  { judul: "Saham IPO RANS", kode: "RANS", kategori: "IPO", perusahaan: "PT Rans Entertainmen Indonesia Tbk", tanggal: "2026-07-10", ukuran: 8130752,
+  { judul: "Saham IPO RANS", kode: "RANS", kategori: "IPO", status: "final", jenis: "prospektus", tanggalJenis: "listing", perusahaan: "PT Rans Entertainmen Indonesia Tbk", tanggal: "2026-07-10", ukuran: 8130752,
     id: "16FwJOdL0q9xdxa3w6JUmC8Wy7jYGx0RD", url: "https://drive.google.com/file/d/16FwJOdL0q9xdxa3w6JUmC8Wy7jYGx0RD/preview" }
 ];
 
@@ -842,7 +910,7 @@ function kelompokBulan(items){
 }
 
 function stateBox(teks, ulang){
-  const d = document.createElement("div"); d.className = "rstate";
+  const d = document.createElement("div"); d.className = "rstate" + (/^Memuat/.test(teks) ? " skel" : "");
   const p = document.createElement("div"); p.textContent = teks; d.append(p);
   if(ulang){
     const b = document.createElement("button"); b.type = "button"; b.className = "ghost"; b.textContent = "Coba lagi";
@@ -859,17 +927,19 @@ function bacaUrl(it){
 }
 function watermarkUri(){
   const esc = t => t.replace(/[&<>"']/g, c=>({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&apos;" }[c]));
-  const tek = esc(member.nama + " \u00b7 NIA " + member.no + " \u00b7 " + (tglID(hariIni()) || hariIni()));
+  const tek = esc("KIPM-UP NIA " + member.no);
   const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='440' height='280'><text x='220' y='140' text-anchor='middle' transform='rotate(-28 220 140)' font-family='Arial,sans-serif' font-size='16' fill='rgba(90,90,90,0.30)'>" + tek + "</text></svg>";
   return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
 }
-function bukaReader(it){
-  $("rJudul").textContent = it.judul || "Riset";
+function bukaReader(doc, judul){
+  const jenis = NAMA_JENIS[doc.jenis || "riset"] || "Dokumen";
+  const dasar = judul || doc.judul || "Riset";
+  $("rJudul").textContent = dasar + " \u00b7 " + jenis;
   $("rWm").style.backgroundImage = watermarkUri();
-  $("rFrame").src = bacaUrl(it);
+  $("rFrame").src = bacaUrl(doc);
   $("reader").classList.remove("hidden");
   if(document.body) document.body.style.overflow = "hidden";
-  logDownload(it);
+  logDownload({ judul: dasar + " (" + jenis.toLowerCase() + ")" });
 }
 function tutupReader(){
   $("rFrame").src = "about:blank";
@@ -879,36 +949,74 @@ function tutupReader(){
 $("bRClose").onclick = tutupReader;
 document.addEventListener("keydown", e=>{ if(e.key === "Escape" && !$("reader").classList.contains("hidden")) tutupReader(); });
 
-function barisRiset(it){
+/* Satu kartu per saham: riset dan prospektus dengan kode yang sama digabung. */
+const NAMA_JENIS = { riset:"Riset", prospektus:"Prospektus" };
+const URUT_JENIS = { riset:0, prospektus:1 };
+const PRIO_TGL = { listing:0, nama:1, unggah:2 };
+function jenisTanggal(d){ return d.tanggalJenis || (d.kategori === "IPO" ? "listing" : "unggah"); }
+function gabungDokumen(items){
+  const peta = {}, urut = [];
+  items.forEach((it, i)=>{
+    const kunci = it.kode ? "k:" + it.kode : "i:" + (it.id || it.url || i);
+    if(!peta[kunci]){ peta[kunci] = { kode: it.kode || "", judul: it.judul, perusahaan: it.perusahaan || "", docs: [] }; urut.push(kunci); }
+    peta[kunci].docs.push(it);
+    if(it.perusahaan && !peta[kunci].perusahaan) peta[kunci].perusahaan = it.perusahaan;
+  });
+  return urut.map(k=>{
+    const g = peta[k];
+    g.docs.sort((x, y)=>(URUT_JENIS[x.jenis || "riset"] == null ? 9 : URUT_JENIS[x.jenis || "riset"]) - (URUT_JENIS[y.jenis || "riset"] == null ? 9 : URUT_JENIS[y.jenis || "riset"]));
+    const tgl = d => d.ditambahkan || d.tanggal || "";
+    const terbaik = g.docs.slice().sort((x, y)=>(PRIO_TGL[jenisTanggal(x)] - PRIO_TGL[jenisTanggal(y)]) || (tgl(x) < tgl(y) ? 1 : -1))[0];
+    g.tanggal = terbaik.tanggal || ""; g.tanggalJenis = jenisTanggal(terbaik); g.tglLabel = terbaik.tglLabel || "";
+    g.ditambahkan = g.docs.map(tgl).sort().pop();
+    return g;
+  });
+}
+function labelTanggal(g){
+  if(g.tglLabel) return g.tglLabel;
+  const t = tglID(g.tanggal); if(!t) return "";
+  return g.tanggalJenis === "listing" ? "Listing " + t : (g.tanggalJenis === "unggah" ? "Ditambahkan " + t : t);
+}
+function tombolBaca(g, d, i, kecil){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = (i === 0 ? "btn" : "btn ghost") + (kecil ? " sm" : "");
+  b.textContent = "Baca " + (NAMA_JENIS[d.jenis || "riset"] || "dokumen").toLowerCase();
+  b.title = ukuranID(d.ukuran) ? "PDF, " + ukuranID(d.ukuran) : "PDF";
+  b.onclick = ()=>bukaReader(d, g.judul);
+  return b;
+}
+function barisRiset(g){
   const row = document.createElement("div"); row.className = "report";
   const ic = document.createElement("div"); ic.className = "ic"; ic.innerHTML = ICON_FILE;
   const info = document.createElement("div"); info.className = "meta";
-  const h = document.createElement("h3"); h.textContent = it.judul || "Riset";
-  const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = "PDF"; h.append(bd);
+  const h = document.createElement("h3"); h.textContent = g.judul || "Riset";
+  g.docs.forEach(d=>{ const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = NAMA_JENIS[d.jenis || "riset"] || "PDF"; h.append(bd); });
+  const st = (g.docs.find(d=>d.status) || {}).status;
+  if(st){ const t = document.createElement("span"); t.className = "tag " + (st === "final" ? "tg-ok" : "tg-muted"); t.textContent = st === "final" ? "Final" : "Dalam proses"; h.append(t); }
   const sm = document.createElement("small"); sm.className = "sub2";
-  const tgl = tglID(it.tanggal);
-  sm.textContent = [it.perusahaan, tgl ? (it.kategori === "IPO" ? "Listing " + tgl : tgl) : "", ukuranID(it.ukuran)].filter(Boolean).join(" \u00b7 ");
+  sm.textContent = [g.perusahaan, labelTanggal(g)].filter(Boolean).join(" \u00b7 ");
   info.append(h, sm);
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "btn"; b.textContent = "Baca";
-  b.onclick = ()=>bukaReader(it);
-  row.append(ic, info, b);
+  const cat = g.docs.filter(d=>d.catatan).map(d=>(NAMA_JENIS[d.jenis || "riset"] || "Dokumen") + ": " + d.catatan);
+  if(cat.length){ const c = document.createElement("small"); c.className = "sub2 warn"; c.textContent = cat.join(" \u00b7 "); info.append(c); }
+  const act = document.createElement("div"); act.className = "ractions";
+  g.docs.forEach((d, i)=>act.append(tombolBaca(g, d, i, false)));
+  row.append(ic, info, act);
   return row;
 }
 
 function gambarRiset(){
   const box = $("list"); box.innerHTML = "";
   const q = ($("cariRiset").value || "").trim().toLowerCase();
-  const items = risetItems.filter(it=>!q || [it.judul, it.kode, it.perusahaan, it.kategori].join(" ").toLowerCase().indexOf(q) >= 0);
-  if(!items.length){ box.append(stateBox(q ? "Tidak ada riset yang cocok dengan pencarian." : "Belum ada riset yang tersedia.")); return; }
-  kelompokBulan(items).forEach(g=>{
+  const grup = gabungDokumen(risetItems).filter(g=>!q || [g.judul, g.kode, g.perusahaan].join(" ").toLowerCase().indexOf(q) >= 0);
+  if(!grup.length){ box.append(stateBox(q ? "Tidak ada riset yang cocok dengan pencarian." : "Belum ada riset yang tersedia.")); return; }
+  kelompokBulan(grup).forEach(g=>{
     const d = document.createElement("details"); d.className = "month"; d.open = true;
     const sum = document.createElement("summary");
     const nm = document.createElement("span"); nm.className = "mname"; nm.textContent = bulanID(g.key);
-    const ct = document.createElement("span"); ct.className = "mcount"; ct.textContent = g.items.length + " riset";
+    const ct = document.createElement("span"); ct.className = "mcount"; ct.textContent = g.items.length + " saham";
     sum.append(nm, ct); d.append(sum);
     const list = document.createElement("div"); list.className = "mlist";
-    g.items.forEach(it=>list.append(barisRiset(it)));
+    g.items.forEach(x=>list.append(barisRiset(x)));
     d.append(list); box.append(d);
   });
 }
@@ -1179,6 +1287,16 @@ function view(w){
 }
 document.querySelectorAll("#nav .tab").forEach(t=>{ t.onclick = ()=>{ view(t.dataset.v); window.scrollTo(0,0); }; });
 
+/* Halaman login: ukuran isi mengikuti tinggi dan lebar jendela, jadi tampil sama di layar kecil, besar, atau saat browser di-zoom. */
+function skalaLogin(){
+  const g = document.getElementById("gate"); if(!g || !g.style) return;
+  const w = window.innerWidth || 1500, h = window.innerHeight || 1020;
+  const k = w >= 900 ? Math.max(.55, Math.min(1, h / 1020, w / 1500)) : 1;
+  g.style.setProperty("--k", k.toFixed(3));
+}
+window.addEventListener("resize", skalaLogin);
+skalaLogin();
+
 addRow(); addRow(); applyBroker();
 restoreSession();
 
@@ -1248,24 +1366,43 @@ function dataContoh(){
   };
 }
 
+// Daftar harga pasar di Beranda (TradingView). Format: [simbol TradingView, nama tampilan]. Ubah atau tambah sesuai kebutuhan.
+const PASAR_SIMBOL = [
+  ["TVC:US10Y","US10Y"], ["TVC:ID10Y","ID10Y"], ["TVC:ID01Y","ID1Y"], ["TVC:DXY","DXY"],
+  ["FX_IDC:USDIDR","USD/IDR"], ["TVC:UKOIL","UKOIL (Brent)"], ["NYMEX:CL1!","CL1! (WTI)"],
+  ["OANDA:XAUUSD","XAUUSD (Emas)"], ["COINBASE:BTCUSD","BTCUSD"]
+];
+// Widget dipasang sebagai iframe langsung dari TradingView, jadi tidak ada skrip pihak ketiga di halaman ini.
+function pasangPasar(){
+  const box = $("pasarBox"); if(!box || box._siap) return; box._siap = true;
+  const cfg = { colorTheme:"dark", dateRange:"1D", showChart:false, locale:"id", isTransparent:false, showSymbolLogo:false, showFloatingTooltip:false,
+    width:"100%", height:440, tabs:[{ title:"Daftar pantau", originalTitle:"Daftar pantau", symbols: PASAR_SIMBOL.map(x=>({ s:x[0], d:x[1] })) }] };
+  const f = document.createElement("iframe");
+  f.className = "tvframe"; f.title = "Harga pasar"; f.setAttribute("loading","lazy");
+  f.src = "https://s.tradingview.com/embed-widget/market-overview/?locale=id#" + encodeURIComponent(JSON.stringify(cfg));
+  box.append(f);
+}
+
 let DATA = null;
 async function muatData(){
   if(!API_URL){ DATA = dataContoh(); return; }
   try{ DATA = await apiPost({ action:"data" }); DATA.contoh = false; }
-  catch(e){ DATA = { error:true, contoh:false, admin:false, pengumuman:[], kalender:[], kelas:[], education:[], reksadana:[], obligasi:[] }; }
+  catch(e){ DATA = { error:true, contoh:false, pengumuman:[], kalender:[], kelas:[], education:[], reksadana:[], obligasi:[] }; }
+  // Kalender kosong (Google Sheet belum diisi atau belum tersambung): pakai daftar bawaan di index.html.
+  if(!(DATA.kalender || []).length){ DATA.kalender = KALENDER_STATIS.map(k=>Object.assign({}, k)); DATA.kalenderBawaan = true; }
 }
-
-/* ---------- Beranda: pengumuman dan kalender ---------- */
-function renderBeranda(){
-  const h = hariIni();
-  // pengumuman
-  let terlihat = ""; try{ terlihat = localStorage.getItem("kipm_sigma_seen") || ""; }catch(e){}
-  const ann = (DATA.pengumuman || []).slice().sort((a,b)=>a.tanggal < b.tanggal ? 1 : -1).slice(0,10);
+let terlihatSesi = null;
+const ucfirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+/* Pengumuman = kabar dari pengurus (Google Sheet) + riset terbaru yang otomatis diambil dari Drive. Tidak pernah hilang. */
+function renderPengumuman(){
+  if(!DATA) return;
   const box = $("annList"); box.innerHTML = "";
+  if(terlihatSesi === null){ try{ terlihatSesi = localStorage.getItem("kipm_sigma_seen") || ""; }catch(e){ terlihatSesi = ""; } }
+  const hari = hariIni();
   let baru = 0;
-  if(!ann.length) box.append(el("div","rstate", DATA.error ? "Pengumuman belum bisa dimuat." : "Belum ada pengumuman."));
-  ann.forEach(a=>{
-    const isBaru = !terlihat || a.tanggal > terlihat; if(isBaru) baru++;
+  const manual = (DATA.pengumuman || []).slice().sort((a,b)=>a.tanggal < b.tanggal ? 1 : -1).slice(0,10);
+  manual.forEach(a=>{
+    const isBaru = !terlihatSesi || a.tanggal > terlihatSesi; if(isBaru) baru++;
     const d = el("div","ann" + (a.penting ? " penting" : ""));
     const top = el("div","anntop");
     top.append(el("b",null,a.judul));
@@ -1277,16 +1414,39 @@ function renderBeranda(){
     if(/^https?:\/\//.test(a.tautan || "")){ const l = el("a","btn ghost sm","Buka tautan"); l.href = a.tautan; l.target = "_blank"; l.rel = "noopener"; d.append(l); }
     box.append(d);
   });
-  try{ if(ann.length) localStorage.setItem("kipm_sigma_seen", ann[0].tanggal); }catch(e){}
-  // ringkasan
+  const terbaru = gabungDokumen(risetItems).sort((a,b)=>(a.ditambahkan || "") < (b.ditambahkan || "") ? 1 : -1).slice(0,3);
+  if(terbaru.length) box.append(el("h4","rt","Riset terbaru"));
+  terbaru.forEach(g=>{
+    const umur = hariKe(hari) - hariKe(g.ditambahkan);
+    const isBaru = umur <= 7; if(isBaru) baru++;
+    const d = el("div","ann");
+    const top = el("div","anntop");
+    top.append(el("b",null,g.judul));
+    if(isBaru) top.append(el("span","tag tg-new","Baru"));
+    d.append(top);
+    d.append(el("small",null,"Ditambahkan " + (tglID(g.ditambahkan) || g.ditambahkan)));
+    const jenis = g.docs.map(x=>(NAMA_JENIS[x.jenis || "riset"] || "Dokumen").toLowerCase());
+    d.append(el("p",null, ucfirst(jenis.join(" dan ")) + " tersedia, hanya dapat dibaca di portal." + (g.perusahaan ? " (" + g.perusahaan + ")" : "")));
+    const act = el("div","ractions"); g.docs.forEach((x, i)=>act.append(tombolBaca(g, x, i, true))); d.append(act);
+    box.append(d);
+  });
+  if(!manual.length && !terbaru.length) box.append(el("div","rstate", DATA.error ? "Pengumuman belum bisa dimuat." : "Belum ada pengumuman. Riset terbaru dan kabar dari pengurus akan muncul di sini."));
+  try{ if(manual.length) localStorage.setItem("kipm_sigma_seen", manual[0].tanggal); }catch(e){}
+  $("statBaru").textContent = baru;
+}
+function renderBeranda(){
+  const h = hariIni();
+  renderPengumuman();
   const saya = (DATA.education || []).find(r=>r.me);
   $("statEdu").textContent = saya ? saya.kelas.filter(Boolean).length + " / 5" : "-";
   $("statAcara").textContent = (DATA.kalender || []).filter(k=>k.tanggal >= h).length;
-  $("statBaru").textContent = baru;
-  $("kalNote").textContent = (DATA.contoh ? "Diperbarui " + (tglID(KALENDER_DIPERBARUI) || KALENDER_DIPERBARUI) + ". " : "") + "Jadwal bisa berubah, selalu cek keterbukaan informasi BEI dan KSEI.";
+  $("kalNote").textContent = ((DATA.contoh || DATA.kalenderBawaan) ? "Corporate action per " + (tglID(KALENDER_DIPERBARUI) || KALENDER_DIPERBARUI) + ", jadwal makro per " + (tglID(KALENDER_MAKRO_DIPERBARUI) || KALENDER_MAKRO_DIPERBARUI) + ". " : "") + "Jadwal bisa berubah, selalu cek sumber resmi (BEI, KSEI, BI, The Fed, BLS, BOJ).";
   renderKalender();
 }
-function updateStatRiset(){ if($("statRiset")) $("statRiset").textContent = risetItems.length; }
+function updateStatRiset(){
+  if($("statRiset")) $("statRiset").textContent = gabungDokumen(risetItems).length;
+  renderPengumuman();
+}
 
 function renderKalender(){
   const box = $("kalList"); box.innerHTML = "";
@@ -1428,14 +1588,24 @@ async function masukAdmin(){
 }
 function keluarAdmin(){ adminPw = ""; $("aInfo").textContent = ""; tampilAdmin(false); }
 
-function renderAdminRiset(items){
+let adminMeta = {};
+function statusAdmin(meta){
+  adminMeta = Object.assign(adminMeta, meta || {});
+  $("aStatus").textContent = "Terakhir diperbarui: " + (adminMeta.terakhir || "belum pernah") + ". Pembaruan otomatis: " + (adminMeta.pemicu ? "aktif (tiap jam)." : "belum aktif.");
+  $("bAdminPemicu").classList.toggle("hidden", !!adminMeta.pemicu);
+}
+function renderAdminRiset(items, meta){
+  statusAdmin(meta);
   const box = $("aRiset"); box.innerHTML = "";
-  if(!items.length){ box.append(el("div","rstate","Belum ada riset PDF di folder Drive.")); return; }
+  if(!items.length){ box.append(el("div","rstate","Belum ada PDF di folder Drive.")); return; }
+  const nR = items.filter(i=>(i.jenis || "riset") === "riset").length;
+  box.append(el("p","note", items.length + " dokumen tampil di menu Riset anggota: " + nR + " riset dan " + (items.length - nR) + " prospektus."));
   items.slice().sort((a,b)=>(a.tanggal || "") < (b.tanggal || "") ? 1 : -1).forEach(it=>{
     const row = el("div","report");
     const ic = el("div","ic"); ic.innerHTML = ICON_FILE;
     const info = el("div","meta"); const h = el("h3", null, it.judul || "Riset");
-    const sm = el("small","sub2"); sm.textContent = [it.perusahaan, tglID(it.tanggal), ukuranID(it.ukuran)].filter(Boolean).join(" \u00b7 ");
+    h.append(el("span","badge", NAMA_JENIS[it.jenis || "riset"] || "PDF"));
+    const sm = el("small","sub2"); sm.textContent = [it.perusahaan, labelTanggal(it), ukuranID(it.ukuran), it.catatan].filter(Boolean).join(" \u00b7 ");
     info.append(h, sm);
     const act = el("div","ractions");
     const buka = el("a","btn ghost sm","Buka"); buka.href = it.url; buka.target = "_blank"; buka.rel = "noopener";
@@ -1449,7 +1619,7 @@ async function perbaruiRiset(){
   const btn = $("bAdminUpdate"); btn.disabled = true; say("aInfo","Memeriksa folder Drive...");
   try{
     const d = await apiAdmin("admin_perbarui");
-    renderAdminRiset(d.items || []);
+    renderAdminRiset(d.items || [], d);
     const k = d.kunci || {};
     const kunci = k.ada === false ? " Kunci unduhan otomatis belum aktif: aktifkan layanan Drive API di Apps Script atau atur manual di Drive (lihat petunjuk)."
       : (k.dikunci ? " Unduhan dikunci pada " + k.dikunci + " file baru." : "") + (k.gagal ? " " + k.gagal + " file gagal dikunci." : "");
@@ -1462,7 +1632,7 @@ async function hapusRiset(it){
   say("aInfo","Menghapus...");
   try{
     const d = await apiAdmin("admin_hapus", { id: it.id });
-    renderAdminRiset(d.items || []);
+    renderAdminRiset(d.items || [], d);
     say("aInfo",'Riset "' + it.judul + '" dihapus (ada di tempat sampah Drive).', "ok");
   }catch(e){ say("aInfo","Gagal menghapus: " + e.message, "err"); }
 }
@@ -1494,7 +1664,7 @@ async function muatAdminData(){
   say("aInfo","");
   try{
     const [r, a] = await Promise.all([apiAdmin("admin_riset"), apiAdmin("admin_ringkasan")]);
-    renderAdminRiset(r.items || []);
+    renderAdminRiset(r.items || [], r);
     renderAdminRingkasan(box, a);
   }catch(e){
     box.innerHTML = ""; box.append(el("div","rstate","Data admin belum bisa dimuat. Coba masuk ulang."));
@@ -1505,6 +1675,16 @@ $("bAdminMasuk").onclick = masukAdmin;
 $("bAdminBatal").onclick = ()=>$("adminModal").classList.add("hidden");
 $("adminPw").addEventListener("keydown", e=>{ if(e.key === "Enter") masukAdmin(); });
 $("bAdminUpdate").onclick = perbaruiRiset;
+$("bAdminPemicu").onclick = async ()=>{
+  const b = $("bAdminPemicu"); b.disabled = true; say("aInfo","Memasang pembaruan otomatis...");
+  try{
+    const d = await apiAdmin("admin_pemicu");
+    const r = await apiAdmin("admin_riset");
+    renderAdminRiset(r.items || [], Object.assign({}, r, { pemicu: d.pemicu, terakhir: d.terakhir || r.terakhir }));
+    say("aInfo","Pembaruan otomatis aktif: Drive dibaca ulang tiap jam dan file baru dikunci otomatis.","ok");
+  }catch(e){ say("aInfo","Gagal memasang pembaruan otomatis: " + e.message, "err"); }
+  finally{ b.disabled = false; }
+};
 $("bAdminKeluar").onclick = keluarAdmin;
 document.addEventListener("keydown", e=>{ if(e.key === "Escape" && !$("adminModal").classList.contains("hidden")) $("adminModal").classList.add("hidden"); });
 
@@ -1904,7 +2084,7 @@ function bangunKalkulator(){
 /* ---------- Penghubung ke aplikasi utama ---------- */
 async function muatModul(){
   await muatData();
-  renderBeranda(); renderEdu(); hitungSemuaBaru(); updateStatRiset();
+  renderBeranda(); renderEdu(); hitungSemuaBaru(); updateStatRiset(); pasangPasar();
 }
 $("kalJenis").addEventListener("change", ()=>{ if(DATA) renderKalender(); });
 $("kalWaktu").addEventListener("change", ()=>{ if(DATA) renderKalender(); });
