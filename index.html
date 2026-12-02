@@ -658,7 +658,7 @@ const MEMBERS_ENC = {"221200f283617186":"HWMm13SBE6/p2sFW4gWrrE8bV8hyGR3yO6mwB0D
 // Dipakai untuk riset dari Drive, pengumuman, kalender, Education, pemeringkat, dan log admin.
 // Daftar riset lalu dibaca langsung dari folder Drive, hanya file PDF, dan otomatis ikut berubah
 // saat Anda menambah PDF baru. Selama masih kosong, portal memakai daftar RISET_STATIS di bawah.
-const API_URL = "https://script.google.com/macros/s/AKfycbzpOE5oWYusx5zzKZa2R16wsiVALhhStCaiz8GdErHHm3XyPk7udQ9rKpuVcXfGeRwa/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzaZlzr4PNQuM5TPoDu9gsWNkd_lMV6swsjEFOPfp4zWZq60jjiNBUXm9KlbgkK2MlTmA/exec";
 
 // Kalender corporate action (IPO, right issue, dividen, RUPS, stock split). Dipakai selama API_URL kosong.
 // Setelah penghubung Google Sheet dipasang, kalender dibaca dari sheet "Kalender" dan daftar ini tidak dipakai.
@@ -701,13 +701,16 @@ const KALENDER_STATIS = [
   { tanggal:"2026-11-18", jenis:"Makro", kode:"BI", judul:"Keputusan BI Rate (RDG 17-18 November)", keterangan:"Bank Indonesia · hasil RDG diumumkan pada hari kedua rapat", tautan:"https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2730825.aspx" },
   { tanggal:"2026-11-18", jenis:"Makro", kode:"FOMC", judul:"Risalah rapat FOMC (pertemuan 27-28 Oktober)", keterangan:"The Fed · dirilis 14.00 ET (sekitar 02.00 WIB, 19 November)", tautan:"https://fedgazette.com/fomc-meetings/" },
   { tanggal:"2026-11-19", jenis:"Dividen", kode:"AXIO", judul:"Pembayaran dividen AXIO", keterangan:"PT Tera Data Indonusa Tbk · Rp8 (cum 28 Okt) per saham", tautan:"" },
+  { tanggal:"2026-11-23", jenis:"IPO", kode:"BUAT", judul:"Book building IPO BUAT (23-25 November)", keterangan:"PT Bumi Atsiri Prima Tbk · kisaran harga Rp135-190 · 534 juta saham · target dana sekitar Rp101 miliar", tautan:"https://ajaib.co.id/belajar/saham/ipo-bumi-atsiri-prima-buat-jadwal-harga-valuasi-dan-cara-beli" },
   { tanggal:"2026-11-23", jenis:"RUPS", kode:"BYAN", judul:"RUPSLB BYAN", keterangan:"PT Bayan Resources Tbk · 14.00 WIB · agenda diumumkan saat pemanggilan", tautan:"https://www.cnbcindonesia.com/market/20261015154255-17-776525/bayan-gelar-rupslb-usai-dicaplok-haji-isam-mau-rombak-pengurus" },
   { tanggal:"2026-11-23", jenis:"RUPS", kode:"PRDA", judul:"RUPSLB PRDA (stock split 1:5)", keterangan:"PT Prodia Widyahusada Tbk · persetujuan pemecahan saham 1:5", tautan:"https://investortrust.id/market/119401/prodia-prda-bakal-stock-split-1-5-simak-jadwal-lengkapnya" },
   { tanggal:"2026-11-23", jenis:"RUPS", kode:"PTRO", judul:"RUPSLB PTRO", keterangan:"PT Petrosea Tbk · pengumuman RUPSLB 23 November 2026, cek keterbukaan informasi untuk agenda", tautan:"https://petrosea.com/id/rups/" },
   { tanggal:"2026-11-23", jenis:"Right Issue", kode:"BMAS", judul:"Cum date right issue BMAS", keterangan:"PT Bank Kasikorn Indonesia Tbk · rasio 655 : 104 · harga tebus Rp350 · ex 24 Nov · recording 25 Nov · jadwal sementara", tautan:"https://infobanknews.com/kbank-indonesia-mau-rights-issue-rp101-triliun-simak-jadwalnya" },
   { tanggal:"2026-11-26", jenis:"RUPS", kode:"SDRA", judul:"RUPSLB SDRA", keterangan:"PT Bank Woori Saudara Indonesia 1906 Tbk · 10.00 WIB · recording 3 Nov", tautan:"https://keuangan.kontan.co.id/news/bank-woori-saudara-sdra-gelar-rupslb-26-november-2026-apa-agendanya" },
   { tanggal:"2026-11-27", jenis:"Right Issue", kode:"BMAS", judul:"Perdagangan dan pelaksanaan HMETD BMAS (27 November-3 Desember)", keterangan:"Penyerahan saham 1-7 Des · batas bayar saham tambahan 7 Des · jadwal sementara, cek keterbukaan informasi", tautan:"https://infobanknews.com/kbank-indonesia-mau-rights-issue-rp101-triliun-simak-jadwalnya" },
+  { tanggal:"2026-12-01", jenis:"IPO", kode:"BUAT", judul:"Masa penawaran umum IPO BUAT (1-7 Desember, rencana)", keterangan:"PT Bumi Atsiri Prima Tbk · pernyataan efektif OJK direncanakan 30 November · distribusi saham 8 Desember", tautan:"https://ajaib.co.id/belajar/saham/ipo-bumi-atsiri-prima-buat-jadwal-harga-valuasi-dan-cara-beli" },
   { tanggal:"2026-12-04", jenis:"Makro", kode:"NFP", judul:"Data tenaga kerja AS / Nonfarm Payrolls (November)", keterangan:"BLS · 08.30 ET (20.30 WIB)", tautan:"https://www.bls.gov/schedule/2026/12_sched_list.htm" },
+  { tanggal:"2026-12-09", jenis:"IPO", kode:"BUAT", judul:"Pencatatan saham perdana BUAT (rencana)", keterangan:"PT Bumi Atsiri Prima Tbk · jadwal masih rencana, cek keterbukaan informasi BEI", tautan:"https://ajaib.co.id/belajar/saham/ipo-bumi-atsiri-prima-buat-jadwal-harga-valuasi-dan-cara-beli" },
   { tanggal:"2026-12-09", jenis:"Makro", kode:"FOMC", judul:"Keputusan suku bunga The Fed (FOMC 8-9 Desember)", keterangan:"Pernyataan 14.00 ET (sekitar 02.00 WIB, 10 Desember) · disertai proyeksi ekonomi dan dot plot", tautan:"https://fedgazette.com/fomc-meetings/" },
   { tanggal:"2026-12-10", jenis:"Makro", kode:"CPI", judul:"Inflasi konsumen AS / CPI (November)", keterangan:"BLS · 08.30 ET (20.30 WIB)", tautan:"https://www.bls.gov/cpi/" },
   { tanggal:"2026-12-11", jenis:"RUPS", kode:"PKPK", judul:"RUPSLB PKPK (stock split 1:10)", keterangan:"PT Paragon Karya Perkasa Tbk · persetujuan pemecahan saham 1:10 · persetujuan prinsip BEI 23 Okt", tautan:"https://pintarsaham.id/pt-paragon-karya-perkasa-tbk-pkpk-umumkan-rencana-stock-split-rasio-110/" },
@@ -1008,7 +1011,7 @@ function gambarRiset(){
   const box = $("list"); box.innerHTML = "";
   const q = ($("cariRiset").value || "").trim().toLowerCase();
   const grup = gabungDokumen(risetItems).filter(g=>!q || [g.judul, g.kode, g.perusahaan].join(" ").toLowerCase().indexOf(q) >= 0);
-  if(!grup.length){ box.append(stateBox(q ? "Tidak ada riset yang cocok dengan pencarian." : "Belum ada riset yang tersedia.")); return; }
+  if(!grup.length){ box.append(stateBox(q ? "Tidak ada riset yang cocok dengan pencarian." : "Belum ada riset yang tersedia. Jika seharusnya ada, hubungi admin untuk memeriksa folder Drive di halaman Admin.")); return; }
   kelompokBulan(grup).forEach(g=>{
     const d = document.createElement("details"); d.className = "month"; d.open = true;
     const sum = document.createElement("summary");
@@ -1440,7 +1443,7 @@ function renderBeranda(){
   const saya = (DATA.education || []).find(r=>r.me);
   $("statEdu").textContent = saya ? saya.kelas.filter(Boolean).length + " / 5" : "-";
   $("statAcara").textContent = (DATA.kalender || []).filter(k=>k.tanggal >= h).length;
-  $("kalNote").textContent = ((DATA.contoh || DATA.kalenderBawaan) ? "Corporate action per " + (tglID(KALENDER_DIPERBARUI) || KALENDER_DIPERBARUI) + ", jadwal makro per " + (tglID(KALENDER_MAKRO_DIPERBARUI) || KALENDER_MAKRO_DIPERBARUI) + ". " : "") + "Jadwal bisa berubah, selalu cek sumber resmi (BEI, KSEI, BI, The Fed, BLS, BOJ).";
+  $("kalNote").textContent = ((DATA.contoh || DATA.kalenderBawaan) ? "Corporate action per " + (tglID(KALENDER_DIPERBARUI) || KALENDER_DIPERBARUI) + " (IPO BUAT per 23 November 2026), jadwal makro per " + (tglID(KALENDER_MAKRO_DIPERBARUI) || KALENDER_MAKRO_DIPERBARUI) + ". " : "") + "Jadwal bisa berubah, selalu cek sumber resmi (BEI, KSEI, BI, The Fed, BLS, BOJ).";
   renderKalender();
 }
 function updateStatRiset(){
@@ -1597,7 +1600,14 @@ function statusAdmin(meta){
 function renderAdminRiset(items, meta){
   statusAdmin(meta);
   const box = $("aRiset"); box.innerHTML = "";
-  if(!items.length){ box.append(el("div","rstate","Belum ada PDF di folder Drive.")); return; }
+  if(meta && meta.diag){
+    const d = meta.diag, ok = d.folder.filter(f=>f.ok).length, gagal = d.folder.filter(f=>!f.ok);
+    let tek = "Folder Drive terbaca: " + ok + " dari " + d.folder.length + ". PDF ditemukan: " + d.pdfTotal + ", tampil ke anggota: " + d.pdfTampil + ".";
+    if(d.pdfTotal > d.pdfTampil) tek += " " + (d.pdfTotal - d.pdfTampil) + " PDF lain (misal laporan tahunan) tidak ditampilkan karena namanya bukan riset atau prospektus.";
+    gagal.forEach(f=>{ tek += " Folder " + f.id.slice(0,8) + "... tidak terbaca: " + (f.pesan || "tidak diketahui") + "."; });
+    box.append(el("p","note" + (gagal.length || !d.pdfTampil ? " warn" : ""), tek));
+  }
+  if(!items.length){ box.append(el("div","rstate","Belum ada riset atau prospektus yang terbaca dari folder Drive. Periksa keterangan folder di atas.")); return; }
   const nR = items.filter(i=>(i.jenis || "riset") === "riset").length;
   box.append(el("p","note", items.length + " dokumen tampil di menu Riset anggota: " + nR + " riset dan " + (items.length - nR) + " prospektus."));
   items.slice().sort((a,b)=>(a.tanggal || "") < (b.tanggal || "") ? 1 : -1).forEach(it=>{
